@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FF6B1A">
+<title id="pageTitle">مكتبة المحاضرات - MY EXAMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF6B1A;
+    --orange-dark: #E55A0F;
+    --orange-light: #FFE5D4;
+    --cream: #FFF9F2;
+    --ink: #1A1410;
+    --ink-soft: #4A3F35;
+    --line: #E8DDD0;
+    --green: #2D8659;
+    --red: #C8392F;
+    --blue: #2C5F8D;
+    --yellow: #F4B942;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    direction: rtl;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+    color: white;
+    padding: 50px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 60%;
+    height: 200%;
+    background: rgba(255,255,255,0.05);
+    transform: rotate(25deg);
+  }
+
+  .hero-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .brand {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 6px;
+    opacity: 0.9;
+    margin-bottom: 22px;
+    display: inline-block;
+    padding: 5px 14px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+  }
+
+  .hero h1 {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: clamp(28px, 7vw, 56px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(15px, 4vw, 20px);
+    opacity: 0.95;
+    margin-bottom: 25px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+
+  .meta-item {
+    background: rgba(255,255,255,0.15);
+    padding: 6px 14px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .nav-tabs {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--line);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+  }
+
+  /* غطاء التدرج اللوني على الجوانب — يخلي المستخدم يحس إنو في محتوى مخفي */
+  .nav-tabs::before,
+  .nav-tabs::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 35px;
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 0.3s;
+  }
+
+  .nav-tabs::before {
+    right: 0;
+    background: linear-gradient(to left, white 20%, rgba(255,255,255,0));
+  }
+
+  .nav-tabs::after {
+    left: 0;
+    background: linear-gradient(to right, white 20%, rgba(255,255,255,0));
+  }
+
+  /* السهم المتحرك يمين — تلميح إنك تقدر تسحب */
+  .nav-tabs::after {
+    left: 0;
+    background: linear-gradient(to right, white 20%, rgba(255,255,255,0));
+  }
+
+  .nav-scroll-hint {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    color: var(--orange);
+    font-size: 18px;
+    pointer-events: none;
+    animation: nudgeArrow 1.6s ease-in-out infinite;
+    background: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(255,107,26,0.25);
+  }
+
+  @keyframes nudgeArrow {
+    0%, 100% { transform: translateY(-50%) translateX(0); opacity: 0.6; }
+    50% { transform: translateY(-50%) translateX(-6px); opacity: 1; }
+  }
+
+  /* لما المستخدم يبدأ يسحب أو يوصل لآخر التابات، اخفي السهم */
+  .nav-tabs.scrolled .nav-scroll-hint { opacity: 0; }
+  .nav-tabs.scrolled-end::after { opacity: 0; }
+  .nav-tabs.scrolled-start::before { opacity: 0; }
+
+  .nav-tabs-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+  }
+
+  .nav-tabs-inner::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    padding: 16px 18px;
+    background: none;
+    border: none;
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    flex-shrink: 0;
+  }
+
+  .nav-tab:hover { color: var(--orange); }
+
+  .nav-tab.active {
+    color: var(--orange);
+    border-bottom-color: var(--orange);
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px 18px;
+  }
+
+  /* فاصل واضح بين الأقسام الكبيرة داخل نفس التاب */
+  .section > h3 + *,
+  .section > h2 + * { margin-top: 0; }
+
+  .section > h3 {
+    margin-top: 45px;
+    padding-top: 25px;
+    border-top: 2px dashed var(--orange-light);
+  }
+
+  .section > h3:first-child {
+    margin-top: 28px;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.25s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+h2 {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 800;
+    font-size: clamp(24px, 6vw, 34px);
+    color: var(--ink);
+    margin-bottom: 10px;
+    padding: 14px 18px 14px 14px;
+    background: linear-gradient(90deg, var(--orange-light) 0%, transparent 100%);
+    border-right: 6px solid var(--orange);
+    border-radius: 0 10px 10px 0;
+    line-height: 1.3;
+  }
+
+  .section-intro {
+    color: var(--ink-soft);
+    margin-bottom: 30px;
+    font-size: 14.5px;
+    padding-right: 19px;
+    line-height: 1.7;
+  }
+
+  h3 {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 800;
+    font-size: clamp(19px, 4.8vw, 24px);
+    color: var(--orange-dark);
+    margin: 32px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1.4;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--orange-light);
+  }
+
+  h3::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background: var(--orange);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--orange-light);
+    flex-shrink: 0;
+  }
+
+  h4 {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(16px, 4vw, 19px);
+    color: var(--ink);
+    margin: 22px 0 12px;
+    line-height: 1.4;
+    padding-right: 10px;
+    border-right: 3px solid var(--orange);
+  }
+
+  .card {
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(255,107,26,0.08);
+    border: 1px solid var(--line);
+    word-wrap: break-word;
+    position: relative;
+  }
+
+  .card + .card { margin-top: 8px; }
+
+  .card-highlight {
+    background: linear-gradient(135deg, var(--orange-light) 0%, white 100%);
+    border-right: 5px solid var(--orange);
+  }
+
+  /* لما يكون عنوان h3 أو h4 جوا الكارد، صغّر مسافتو فوق */
+  .card > h3:first-child,
+  .card > h4:first-child { margin-top: 0; }
+
+  .info-box {
+    background: var(--orange-light);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 16px 0;
+    border-right: 4px solid var(--orange);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  .info-box.warning {
+    background: #FFF4E5;
+    border-right-color: var(--yellow);
+  }
+
+  .info-box.danger {
+    background: #FFE8E5;
+    border-right-color: var(--red);
+  }
+
+  .info-box.success {
+    background: #E8F5EE;
+    border-right-color: var(--green);
+  }
+
+  ul, ol { padding-right: 22px; margin: 12px 0; }
+  li { margin-bottom: 10px; line-height: 1.8; font-size: 15px; }
+
+  p { font-size: 15px; line-height: 1.8; margin-bottom: 10px; }
+
+  ul.fancy { list-style: none; padding-right: 0; }
+  ul.fancy li {
+    position: relative;
+    padding-right: 28px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--line);
+  }
+  ul.fancy li:last-child { border-bottom: none; padding-bottom: 0; }
+  ul.fancy li::before {
+    content: '◀';
+    color: var(--orange);
+    position: absolute;
+    right: 0;
+    top: 4px;
+    font-size: 12px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 18px 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 380px;
+    font-size: 14px;
+  }
+
+  th {
+    background: var(--orange);
+    color: white;
+    padding: 12px 14px;
+    text-align: right;
+    font-weight: 700;
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 14px;
+  }
+
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  tr:nth-child(even) td { background: var(--cream); }
+  tr:hover td { background: var(--orange-light); }
+
+  .mindmap {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 22px 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  }
+
+  .mindmap-center {
+    background: var(--orange);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: clamp(16px, 4.5vw, 20px);
+    font-weight: 700;
+    margin: 0 auto 20px;
+    max-width: 350px;
+    box-shadow: 0 6px 20px rgba(255,107,26,0.3);
+    line-height: 1.3;
+  }
+
+  .mindmap-branches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .mindmap-branch {
+    background: var(--cream);
+    border: 2px solid var(--orange-light);
+    border-radius: 12px;
+    padding: 14px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .mindmap-branch:hover {
+    border-color: var(--orange);
+    transform: translateY(-2px);
+  }
+
+  .mindmap-branch h5 {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 16px;
+    color: var(--orange-dark);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.3;
+  }
+
+  .mindmap-branch h5 .icon {
+    width: 28px;
+    height: 28px;
+    background: var(--orange);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  .mindmap-branch ul {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    padding-right: 15px;
+    margin: 0;
+  }
+
+  .mindmap-branch ul li { margin-bottom: 5px; line-height: 1.5; }
+
+  .quiz-controls {
+    background: white;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  .quiz-stats {
+    flex: 1;
+    min-width: 100%;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  @media (min-width: 600px) {
+    .quiz-stats { min-width: 200px; }
+  }
+
+  .stat {
+    background: var(--orange-light);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .stat strong { color: var(--orange-dark); font-size: 17px; }
+
+  .btn {
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13.5px;
+    transition: background 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    flex: 1;
+    min-width: 130px;
+  }
+
+  .btn:hover { background: var(--orange-dark); }
+  .btn:active { transform: scale(0.97); }
+  .btn-outline {
+    background: transparent;
+    color: var(--orange);
+    border: 2px solid var(--orange);
+  }
+  .btn-outline:hover { background: var(--orange); color: white; }
+
+  .question-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid var(--line);
+  }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .q-num {
+    background: var(--orange);
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+
+  .q-type {
+    background: var(--orange-light);
+    color: var(--orange-dark);
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .q-text {
+    font-size: 15.5px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    line-height: 1.7;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 9px; }
+
+  .option {
+    background: var(--cream);
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14.5px;
+    -webkit-tap-highlight-color: transparent;
+    line-height: 1.5;
+  }
+
+  .option:hover { border-color: var(--orange); background: white; }
+  .option:active { transform: scale(0.98); }
+
+  .option-letter {
+    width: 26px;
+    height: 26px;
+    background: white;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+
+  .option.correct {
+    background: #E8F5EE;
+    border-color: var(--green);
+  }
+
+  .option.correct .option-letter {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+  }
+
+  .option.wrong {
+    background: #FFE8E5;
+    border-color: var(--red);
+  }
+
+  .option.wrong .option-letter {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+  }
+
+  .explanation {
+    background: var(--orange-light);
+    border-right: 4px solid var(--orange);
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-top: 13px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    display: none;
+  }
+
+  .explanation.show { display: block; animation: fadeIn 0.3s; }
+
+  .explanation strong {
+    color: var(--orange-dark);
+    display: block;
+    margin-bottom: 5px;
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+
+  .tf-options { display: flex; gap: 10px; }
+  .tf-option {
+    flex: 1;
+    padding: 14px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+    background: var(--cream);
+    font-weight: 700;
+    transition: border-color 0.2s, background 0.2s;
+    font-size: 15px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tf-option:hover { border-color: var(--orange); }
+  .tf-option:active { transform: scale(0.98); }
+  .tf-option.correct { background: #E8F5EE; border-color: var(--green); color: var(--green); }
+  .tf-option.wrong { background: #FFE8E5; border-color: var(--red); color: var(--red); }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 18px 0;
+  }
+
+  @media (min-width: 600px) {
+    .compare-grid {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+  }
+
+  .compare-card {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    border-top: 5px solid var(--orange);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+
+  .compare-card.acute { border-top-color: var(--red); }
+  .compare-card.chronic { border-top-color: var(--blue); }
+  .compare-card.benign { border-top-color: var(--green); }
+  .compare-card.malignant { border-top-color: var(--red); }
+
+  .compare-card h4 {
+    font-size: 19px;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 30px 20px;
+    text-align: center;
+    margin-top: 50px;
+  }
+
+  footer .brand-name {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    color: var(--orange);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
+  }
+
+  .score-display {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 25px 20px;
+    margin-bottom: 22px;
+    text-align: center;
+    display: none;
+  }
+
+  .score-display.show { display: block; }
+
+  .score-display .big-score {
+    font-size: clamp(42px, 12vw, 56px);
+    font-weight: 900;
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    line-height: 1.1;
+    margin: 8px 0;
+  }
+
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 13px;
+    background: white;
+    border-radius: 10px;
+    border-right: 4px solid var(--orange);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  .flow-step-num {
+    background: var(--orange);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 14px;
+  }
+
+  /* Touch optimization */
+  @media (hover: none) {
+    .option:hover, .tf-option:hover, .nav-tab:hover, .btn:hover {
+      background: initial;
+      border-color: initial;
+    }
+    .mindmap-branch:hover { transform: none; border-color: var(--orange-light); }
+  }
+
+  /* Small mobile (≤ 400px) */
+  @media (max-width: 400px) {
+    .hero { padding: 35px 16px 45px; }
+    main { padding: 25px 14px; }
+    .nav-tab { padding: 14px 14px; font-size: 13.5px; }
+    .card, .question-card, .mindmap { padding: 16px; }
+    .mindmap-branches { gap: 10px; }
+    .mindmap-branch { padding: 12px; }
+    .compare-card { padding: 15px; }
+    .info-box { padding: 12px 14px; }
+    .stat { font-size: 12.5px; padding: 6px 10px; }
+    .stat strong { font-size: 15px; }
+    .btn { padding: 9px 14px; font-size: 13px; min-width: 110px; }
+    .q-text { font-size: 14.5px; }
+    .option { padding: 11px 13px; font-size: 14px; }
+    .option-letter { width: 24px; height: 24px; font-size: 12px; }
+    table { font-size: 13px; min-width: 320px; }
+    th, td { padding: 10px 12px; }
+  }
+
+  /* Tablet & up */
+  @media (min-width: 768px) {
+    .hero { padding: 60px 30px 80px; }
+    main { padding: 50px 30px; }
+    .nav-tab { padding: 18px 24px; font-size: 16px; }
+    .card, .question-card, .mindmap { padding: 28px; }
+    .mindmap-branch h5 { font-size: 17px; }
+    .mindmap-branch ul { font-size: 14px; }
+    .q-text { font-size: 17px; }
+    .option { font-size: 15px; padding: 14px 18px; }
+    li, p, .section-intro { font-size: 15.5px; }
+  }
+
+  /* ============================================================
+     LIBRARY (الفهرس)
+     ============================================================ */
+  .library-wrap { display: block; }
+  .library-wrap.hidden { display: none; }
+  .lecture-view { display: none; }
+  .lecture-view.active { display: block; }
+
+  .library-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 22px;
+    background: white;
+    padding: 14px 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  .library-controls .count-info {
+    flex: 1;
+    min-width: 140px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
+  .library-controls .count-info strong {
+    color: var(--orange-dark);
+    font-size: 18px;
+  }
+
+  .lectures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .lecture-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 18px;
+    box-shadow: 0 4px 20px rgba(255,107,26,0.08);
+    border: 2px solid var(--line);
+    cursor: pointer;
+    transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .lecture-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--orange);
+    box-shadow: 0 8px 24px rgba(255,107,26,0.18);
+  }
+
+  .lecture-card.selected {
+    border-color: var(--orange);
+    background: linear-gradient(135deg, var(--orange-light) 0%, white 70%);
+  }
+
+  .lecture-card .lec-num {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--orange-light);
+    color: var(--orange-dark);
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lecture-card .lec-icon {
+    font-size: 36px;
+    line-height: 1;
+  }
+
+  .lecture-card .lec-title {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .lecture-card .lec-subtitle {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .lecture-card .lec-open {
+    margin-top: auto;
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13.5px;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .lecture-card .lec-check {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    background: white;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .multi-mode .lecture-card .lec-check { display: flex; }
+  .lecture-card.selected .lec-check {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+  .lecture-card.selected .lec-check::after { content: '✓'; }
+
+  .multi-mode .lecture-card .lec-open { display: none; }
+
+  /* حالة «قيد التحضير» — الفصل غير الجاهز بعد */
+  .lecture-card.not-ready {
+    opacity: 0.62;
+    cursor: default;
+    border-style: dashed;
+    background: #faf6f0;
+  }
+  .lecture-card.not-ready:hover {
+    transform: none;
+    border-color: var(--line);
+    box-shadow: 0 4px 20px rgba(255,107,26,0.08);
+  }
+  .multi-mode .lecture-card.not-ready .lec-check { display: none; }
+  .lec-soon {
+    margin-top: auto;
+    align-self: flex-start;
+    background: #efe7db;
+    color: #8a7a63;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 13.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .back-bar {
+    background: white;
+    border-bottom: 2px solid var(--line);
+    padding: 10px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 110;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .back-btn {
+    background: var(--orange-light);
+    color: var(--orange-dark);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13.5px;
+    -webkit-tap-highlight-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .back-btn:hover { background: var(--orange); color: white; }
+
+  .lec-current-title {
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 14.5px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lecture-divider {
+    margin: 30px 0 18px;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, var(--orange) 0%, var(--orange-dark) 100%);
+    color: white;
+    border-radius: 12px;
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    box-shadow: 0 4px 14px rgba(255,107,26,0.25);
+  }
+
+  .lecture-divider:first-child { margin-top: 0; }
+
+  .loading {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+
+  .loading::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border: 3px solid var(--orange-light);
+    border-top-color: var(--orange);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    vertical-align: middle;
+    margin-left: 10px;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 400px) {
+    .lectures-grid { grid-template-columns: 1fr; gap: 12px; }
+    .lecture-card { padding: 16px 14px; }
+    .lecture-card .lec-icon { font-size: 30px; }
+    .lecture-card .lec-title { font-size: 16px; }
+  }
+
+  /* ============================================================
+     ثنائي اللغة (i18n) + زر تبديل اللغة
+     ============================================================ */
+  #lectureView[data-lang="ar"] .i18n-en { display: none; }
+  #lectureView[data-lang="en"] .i18n-ar { display: none; }
+  .i18n-en { direction: ltr; unicode-bidi: isolate; }
+  #lectureView[data-lang="en"] p,
+  #lectureView[data-lang="en"] li,
+  #lectureView[data-lang="en"] td,
+  #lectureView[data-lang="en"] th { text-align: left; }
+
+  .lang-toggle {
+    display: inline-flex;
+    gap: 4px;
+    background: var(--orange-light);
+    padding: 3px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--orange-dark);
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.2s, color 0.2s;
+  }
+  .lang-btn.active {
+    background: var(--orange);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(255,107,26,0.3);
+  }
+
+  /* محدّد النسخة/العمق: كامل · المهم · نقاط */
+  .back-bar { flex-wrap: wrap; row-gap: 8px; }
+  .depth-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--orange-light);
+    padding: 3px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .depth-toggle .depth-label {
+    font-family: 'Cairo','Tajawal',sans-serif;
+    font-weight: 800;
+    font-size: 12.5px;
+    color: var(--orange-dark);
+    padding: 0 6px;
+  }
+  .depth-btn {
+    border: none;
+    background: transparent;
+    color: var(--orange-dark);
+    font-family: 'Cairo','Tajawal',sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.2s, color 0.2s;
+  }
+  .depth-btn.active {
+    background: var(--orange);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(255,107,26,0.3);
+  }
+  /* نسخة المكتبة: صف مرتّب */
+  .library-controls .lib-depth {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: #fff;
+    border: 2px solid var(--orange-light);
+    padding: 8px;
+    margin-bottom: 4px;
+  }
+  @media (min-width: 640px) {
+    .library-controls .lib-depth { width: auto; }
+  }
+
+  /* ============================================================
+     تمييز الفقرات عالية العائد للامتحان
+     ============================================================ */
+  .hy {
+    position: relative;
+    border: 2px solid var(--yellow);
+    background: linear-gradient(180deg, #FFFBF0 0%, #fff 100%);
+    border-radius: 14px;
+    padding: 14px 16px 6px;
+    margin: 18px 0;
+    box-shadow: 0 3px 14px rgba(244,185,66,0.18);
+  }
+  .hy-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: #5a4300;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    font-weight: 800;
+    font-size: 11.5px;
+    padding: 3px 11px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .hy > .card,
+  .hy > .info-box,
+  .hy > .table-wrap { box-shadow: none; margin-bottom: 8px; }
+
+  /* ============================================================
+     فواصل مجموعات منهج الامتحان (المكتبة)
+     ============================================================ */
+  .cat-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 16px;
+    padding: 12px 16px;
+    background: linear-gradient(90deg, var(--orange) 0%, var(--orange-dark) 100%);
+    color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(255,107,26,0.22);
+  }
+  .cat-divider:first-child { margin-top: 6px; }
+  .cat-divider .cat-label {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1.4;
+    flex: 1;
+  }
+  .cat-divider .cat-weight {
+    background: rgba(255,255,255,0.22);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  /* وضع الامتحان — أكورديون المجالات */
+  .exam-domain-head { cursor: pointer; user-select: none; transition: filter .15s; }
+  .exam-domain-head:hover { filter: brightness(1.07); }
+  .exam-domain-head .exam-chevron { font-size: 13px; flex-shrink: 0; transition: transform .25s; opacity: .9; }
+  .exam-domain-head.collapsed .exam-chevron { transform: rotate(-90deg); }
+  .exam-domain-head .exam-count {
+    background: rgba(255,255,255,0.18);
+    padding: 4px 11px;
+    border-radius: 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .exam-domain-body { margin-top: -6px; margin-bottom: 6px; }
+  .exam-domain-body.hidden-body { display: none; }
+  .cat-divider.pending {
+    background: linear-gradient(90deg, #9a8e7d 0%, #6f6657 100%);
+    box-shadow: none;
+    opacity: 0.92;
+  }
+  .cat-placeholder {
+    background: #fff;
+    border: 2px dashed var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  /* تعليق الجدول + الحالة السريرية في الأسئلة */
+  .table-caption {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--orange-dark);
+    margin: 8px 2px;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+  }
+  .case-text {
+    background: #EAF2FA;
+    border-right: 4px solid var(--blue);
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     LIBRARY VIEW (الفهرس)
+     ============================================================ -->
+<div id="libraryView" class="library-wrap">
+  <header class="hero">
+    <div class="hero-content">
+      <div class="brand">M Y · E X A M S</div>
+      <h1>مكتبة البورد الجراحي</h1>
+      <p class="hero-subtitle">Sabiston Textbook of Surgery (22nd ed.) · 121 فصلاً · تفريغ كامل ثنائي اللغة بلا اختصار</p>
+      <div class="hero-meta">
+        <span class="meta-item">📚 <span id="libCount">0</span> فصل (جاهز / الكل)</span>
+        <span class="meta-item">🎯 مرتّبة حسب أقسام الكتاب</span>
+        <span class="meta-item">🌐 إنكليزي ↔ عربي</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="library-controls">
+      <div class="depth-toggle lib-mode-toggle" title="طريقة عرض المكتبة">
+        <span class="depth-label">العرض:</span>
+        <button class="depth-btn mode-btn active" data-mode="chapters" onclick="setLibMode('chapters')">📚 الفصول</button>
+        <button class="depth-btn mode-btn" data-mode="exam" onclick="setLibMode('exam')">🎯 الامتحان</button>
+      </div>
+      <div class="depth-toggle lib-depth" title="اختر نسخة العرض">
+        <span class="depth-label">النسخة:</span>
+        <button class="depth-btn active" data-depth="full" onclick="setDepth('full')" title="كل المحتوى المنسّق">📚 كامل</button>
+        <button class="depth-btn" data-depth="important" onclick="setDepth('important')" title="الفقرات المهمة (تجي منها الأسئلة) فقط">⭐ المهم</button>
+        <button class="depth-btn" data-depth="points" onclick="setDepth('points')" title="الجداول والخرائط الذهنية والأسئلة فقط">⚡ نقاط</button>
+      </div>
+      <div class="count-info">المحدد: <strong id="selectedCount">0</strong></div>
+      <button class="btn btn-outline" id="multiToggleBtn" onclick="toggleMultiMode()">اختيار متعدد</button>
+      <button class="btn" id="openSelectedBtn" onclick="openSelected()" style="display:none">فتح المحدد</button>
+    </div>
+    <div class="lectures-grid" id="lecturesGrid"></div>
+  </main>
+
+  <footer>
+    <div class="brand-name">M Y · E X A M S</div>
+    <p style="margin-top: 10px; opacity: 0.7;">منصة تحضير للبورد الجراحي</p>
+    <p style="margin-top: 5px; opacity: 0.5; font-size: 13px;">المصدر: Sabiston Textbook of Surgery, 22nd ed. — مادة دراسية مُعاد صياغتها للأغراض التعليمية</p>
+  </footer>
+</div>
+
+<!-- ============================================================
+     LECTURE VIEW (عرض المحاضرة)
+     ============================================================ -->
+<div id="lectureView" class="lecture-view" data-lang="ar">
+  <div class="back-bar">
+    <button class="back-btn" onclick="backToLibrary()">→ العودة للمكتبة</button>
+    <span class="lec-current-title" id="lecCurrentTitle"></span>
+    <div class="lang-toggle" title="تبديل لغة العرض">
+      <button id="btnLangAr" class="lang-btn active" onclick="setLang('ar')">عربي</button>
+      <button id="btnLangEn" class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <div class="depth-toggle" title="مستوى العرض">
+      <button class="depth-btn active" data-depth="full" onclick="setDepth('full')">كامل</button>
+      <button class="depth-btn" data-depth="important" onclick="setDepth('important')">المهم</button>
+      <button class="depth-btn" data-depth="points" onclick="setDepth('points')">نقاط</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-content">
+      <div class="brand" id="heroBrand"></div>
+      <h1 id="heroTitle"></h1>
+      <p class="hero-subtitle" id="heroSubtitle"></p>
+      <div class="hero-meta" id="heroMeta"></div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" id="navTabsWrap">
+    <div class="nav-tabs-inner" id="navTabs"></div>
+    <div class="nav-scroll-hint" id="navScrollHint">‹</div>
+  </nav>
+
+  <main id="mainContent"></main>
+
+  <footer>
+    <div class="brand-name" id="footerBrand"></div>
+    <p style="margin-top: 10px; opacity: 0.7;" id="footerLine1"></p>
+    <p style="margin-top: 5px; opacity: 0.5; font-size: 13px;" id="footerLine2"></p>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   LECTURE CATALOG (فهرس الملفات)
+   ============================================================ */
+/* ============================================================
+   التصنيفات + فهرس الفصول — Sabiston Textbook of Surgery, 22nd ed. (121 فصلاً)
+   ready:true = ملف الـ data جاهز ويُفتح · false = «قيد التحضير»
+   ============================================================ */
+const CATEGORIES = [
+  { id: 'edu',            label: 'التعليم والكفاءة والمخرَجات والجودة والسلامة', weight: 'فصول 1–9' },
+  { id: 'tech',           label: 'التقنيات الحديثة والعدالة والأخلاقيات وصحة الجرّاح', weight: 'فصول 10–18' },
+  { id: 'periop',         label: 'العناية حول العمل الجراحي', weight: 'فصول 19–26' },
+  { id: 'special',        label: 'فئات خاصة ورعاية تلطيفية وتحليلات', weight: 'فصول 27–31' },
+  { id: 'physio',         label: 'الالتهاب والصدمة والسوائل والتغذية والانتانات', weight: 'فصول 32–35' },
+  { id: 'trauma',         label: 'الرضوح والإصابات الإسعافية', weight: 'فصول 36–42' },
+  { id: 'burns',          label: 'الحروق والتعرّضات البيئية والجروح المزمنة', weight: 'فصول 43–45' },
+  { id: 'critcare',       label: 'العناية المشدّدة وإدارة الكوارث', weight: 'فصول 46–48' },
+  { id: 'transplant',     label: 'الزرع والمناعة والطب التجديدي', weight: 'فصول 49–59' },
+  { id: 'onco',           label: 'الأورام: المبادئ والجلد والنسج الرخوة', weight: 'فصول 60–65' },
+  { id: 'onco2',          label: 'أورام الرأس والعنق والثدي والصفاق والطحال', weight: 'فصول 66–72' },
+  { id: 'endocrine',      label: 'الغدد الصمّ', weight: 'فصول 73–78' },
+  { id: 'hernia',         label: 'الفتوق', weight: 'فصول 79–82' },
+  { id: 'gi',             label: 'الجهاز الهضمي والكبد والبنكرياس والبطن', weight: 'فصول 83–99' },
+  { id: 'vascular',       label: 'الجراحة الوعائية', weight: 'فصول 100–109' },
+  { id: 'cardiothoracic', label: 'الصدر والقلب', weight: 'فصول 110–116' },
+  { id: 'specialties',    label: 'اختصاصات جراحية (أطفال · يد · نسائية · بولية)', weight: 'فصول 117–121' },
+];
+
+const LECTURES = [
+  // ===== التعليم والكفاءة والمخرَجات والجودة والسلامة (1–9) =====
+  { file: 'surgical-education.js',        cat: 'edu', title: 'التعليم الجراحي: الماضي والحاضر والمستقبل', subtitle: 'Surgical Education · فصل 1', icon: '🎓', ready: false },
+  { file: 'surgical-simulation.js',       cat: 'edu', title: 'المحاكاة الجراحية وطرق تحسين الأداء', subtitle: 'Surgical Simulation · فصل 2', icon: '🕹️', ready: true },
+  { file: 'certification.js',             cat: 'edu', title: 'اعتماد كفاءة الجرّاح', subtitle: 'Certification of Surgeon Competence · فصل 3', icon: '📜', ready: true },
+  { file: 'preop-risk.js',                cat: 'edu', title: 'تقييم المخاطر قبل الجراحة (وعصر كوفيد-19)', subtitle: 'Preoperative Risk Assessment · فصل 4', icon: '📈', ready: true },
+  { file: 'sdoh.js',                      cat: 'edu', title: 'المحدّدات الاجتماعية للصحة وأثرها في المخرَجات', subtitle: 'Social Determinants of Health · فصل 5', icon: '🏘️', ready: true },
+  { file: 'outcomes-research.js',         cat: 'edu', title: 'التقييم النقدي للمخرَجات وأبحاث الخدمات الصحية', subtitle: 'Surgical Outcomes & Health Services Research · فصل 6', icon: '🔬', ready: false },
+  { file: 'quality-improvement.js',       cat: 'edu', title: 'برامج تحسين الجودة الجراحية', subtitle: 'Surgical Quality Improvement Programs · فصل 7', icon: '📊', ready: true },
+  { file: 'patient-reported-outcomes.js', cat: 'edu', title: 'المخرَجات المُبلَّغ عنها من المريض', subtitle: 'Patient-Reported Outcomes · فصل 8', icon: '🗣️', ready: true },
+  { file: 'surgical-safety.js',           cat: 'edu', title: 'السلامة في البيئة الجراحية', subtitle: 'Safety in the Surgical Environment · فصل 9', icon: '🛡️', ready: true },
+  // ===== التقنيات الحديثة والعدالة والأخلاقيات وصحة الجرّاح (10–18) =====
+  { file: 'robotic-surgery.js',           cat: 'tech', title: 'الجراحة الروبوتية: تطوّرات واعتبارات التدريب', subtitle: 'Robotic Surgery · فصل 10', icon: '🤖', ready: true },
+  { file: 'laparoscopic-surgery.js',      cat: 'tech', title: 'الجراحة التنظيرية: تطوّرات واعتبارات التدريب', subtitle: 'Laparoscopic Surgery · فصل 11', icon: '🔭', ready: false },
+  { file: 'endoscopy.js',                 cat: 'tech', title: 'التنظير والجراحة التنظيرية الداخلية', subtitle: 'Endoscopy & Endoscopic Surgery · فصل 12', icon: '🔎', ready: false },
+  { file: 'telehealth.js',                cat: 'tech', title: 'التطبيب عن بُعد في الجراحة', subtitle: 'Telehealth in Surgery · فصل 13', icon: '📱', ready: false },
+  { file: 'disparities.js',               cat: 'tech', title: 'الفوارق وعدم الإنصاف الصحي في الجراحة', subtitle: 'Health Inequities & Disparities · فصل 14', icon: '🧭', ready: false },
+  { file: 'global-surgery.js',            cat: 'tech', title: 'الجراحة العالمية', subtitle: 'Global Surgery · فصل 15', icon: '🌍', ready: false },
+  { file: 'ethics-professionalism.js',    cat: 'tech', title: 'الأخلاقيات والمهنية في الجراحة', subtitle: 'Ethics & Professionalism · فصل 16', icon: '⚖️', ready: true },
+  { file: 'ergonomics.js',                cat: 'tech', title: 'صحة الجرّاح: الإرغونوميا', subtitle: 'Surgeon Health: Ergonomics · فصل 17', icon: '🦴', ready: false },
+  { file: 'wellbeing.js',                 cat: 'tech', title: 'صحة الجرّاح والعافية', subtitle: 'Surgeon Health & Well-Being · فصل 18', icon: '🧘', ready: false },
+  // ===== العناية حول العمل الجراحي (19–26) =====
+  { file: 'preop-principles.js',          cat: 'periop', title: 'مبادئ ما قبل وأثناء العمل الجراحي', subtitle: 'Preoperative & Operative Principles · فصل 19', icon: '📋', ready: true },
+  { file: 'anesthesia.js',                cat: 'periop', title: 'مبادئ التخدير وتدبير الألم والتركين', subtitle: 'Anesthesiology, Pain & Sedation · فصل 20', icon: '💉', ready: true },
+  { file: 'prehab-rehab.js',              cat: 'periop', title: 'التأهيل المسبق وإعادة التأهيل', subtitle: 'Prehabilitation & Rehabilitation · فصل 21', icon: '🏃', ready: false },
+  { file: 'eras.js',                      cat: 'periop', title: 'التعافي المعزَّز بعد الجراحة (ERAS)', subtitle: 'Enhanced Recovery After Surgery · فصل 22', icon: '⚡', ready: true },
+  { file: 'wound-healing.js',             cat: 'periop', title: 'التئام الجروح', subtitle: 'Wound Healing · فصل 23', icon: '🩹', ready: true },
+  { file: 'microbiome.js',                cat: 'periop', title: 'الدور المتطوّر للميكروبيوم في الممارسة الجراحية', subtitle: 'The Microbiome in Surgical Practice · فصل 24', icon: '🧬', ready: false },
+  { file: 'ssi.js',                       cat: 'periop', title: 'انتانات موضع العمل الجراحي', subtitle: 'Surgical Site Infections · فصل 25', icon: '🦠', ready: true },
+  { file: 'complications.js',             cat: 'periop', title: 'المضاعفات الجراحية: نظرة عامة وتصنيف', subtitle: 'Surgical Complications & Grading · فصل 26', icon: '⚠️', ready: true },
+  // ===== فئات خاصة ورعاية تلطيفية وتحليلات (27–31) =====
+  { file: 'geriatric.js',                 cat: 'special', title: 'الجراحة لدى المريض المسنّ', subtitle: 'Surgery in the Geriatric Patient · فصل 27', icon: '👴', ready: false },
+  { file: 'pregnant.js',                  cat: 'special', title: 'الجراحة لدى المريضة الحامل', subtitle: 'Surgery in the Pregnant Patient · فصل 28', icon: '🤰', ready: false },
+  { file: 'transgender.js',               cat: 'special', title: 'الاعتبارات الجراحية لدى المريض المتحوّل جنسياً', subtitle: 'The Transgender Patient · فصل 29', icon: '⚧', ready: false },
+  { file: 'palliative-care.js',           cat: 'special', title: 'الرعاية التلطيفية الجراحية', subtitle: 'Surgical Palliative Care · فصل 30', icon: '🕊️', ready: false },
+  { file: 'ai-analytics.js',              cat: 'special', title: 'التحليلات المتقدمة والذكاء الاصطناعي في الجراحة', subtitle: 'Advanced Analytics & AI · فصل 31', icon: '🧠', ready: false },
+  // ===== الالتهاب والصدمة والسوائل والتغذية والانتانات (32–35) =====
+  { file: 'general-pathology.js',         cat: 'physio', title: 'المبادئ العامة لعلم الأمراض الجراحي', subtitle: 'General Surgical Pathology · أساسيات (25%)', icon: '🔬', ready: true },
+  { file: 'surgical-anatomy.js',          cat: 'physio', title: 'التشريح الجراحي والجنين', subtitle: 'Surgical Anatomy & Embryology · أساسيات (25%)', icon: '🫀', ready: true },
+  { file: 'inflammation.js',     cat: 'physio', title: 'الاستجابة الالتهابية', subtitle: 'The Inflammatory Response · فصل 32', icon: '🔥', ready: true },
+  { file: 'shock.js',                     cat: 'physio', title: 'الصدمة', subtitle: 'Shock · فصل 33', icon: '🩸', ready: true },
+  { file: 'fluids.js',                    cat: 'physio', title: 'السوائل والشوارد والتوازن الحمضي القلوي', subtitle: 'Fluids, Electrolytes & Acid–Base · فصل 33', icon: '💧', ready: true },
+  { file: 'nutrition.js',                 cat: 'physio', title: 'الاستقلاب والتغذية في المرضى الجراحيين', subtitle: 'Metabolism & Nutrition · فصل 34', icon: '🍎', ready: true },
+  { file: 'soft-tissue-infections.js',    cat: 'physio', title: 'انتانات النسج الرخوة الأولية', subtitle: 'Primary Soft Tissue Infections · فصل 35', icon: '🧫', ready: true },
+  // ===== الرضوح والإصابات الإسعافية (36–42) =====
+  { file: 'acute-trauma.js',              cat: 'trauma', title: 'تدبير الرض الحاد', subtitle: 'Management of Acute Trauma · فصل 36', icon: '🚑', ready: false },
+  { file: 'abdominal-wall.js',            cat: 'trauma', title: 'جدار البطن الصعب', subtitle: 'The Difficult Abdominal Wall · فصل 37', icon: '🩻', ready: false },
+  { file: 'vascular-trauma.js',           cat: 'trauma', title: 'تدبير الرض الوعائي', subtitle: 'Management of Vascular Trauma · فصل 38', icon: '🩸', ready: false },
+  { file: 'urologic-trauma.js',           cat: 'trauma', title: 'تدبير الرض البولي', subtitle: 'Management of Urologic Trauma · فصل 39', icon: '🫘', ready: false },
+  { file: 'musculoskeletal-injuries.js',  cat: 'trauma', title: 'الرعاية الإسعافية للإصابات العضلية الهيكلية', subtitle: 'Musculoskeletal Injuries · فصل 40', icon: '🦴', ready: false },
+  { file: 'neurologic-injuries.js',       cat: 'trauma', title: 'الرعاية الإسعافية للإصابات العصبية', subtitle: 'Neurologic Injuries · فصل 41', icon: '🧠', ready: false },
+  { file: 'pediatric-trauma.js',          cat: 'trauma', title: 'تدبير رضوح الأطفال', subtitle: 'Management of Pediatric Trauma · فصل 42', icon: '🧒', ready: false },
+  // ===== الحروق والتعرّضات البيئية والجروح المزمنة (43–45) =====
+  { file: 'burns.js',                     cat: 'burns', title: 'الحروق', subtitle: 'Burns · فصل 43', icon: '🔥', ready: true },
+  { file: 'environmental-exposure.js',    cat: 'burns', title: 'اللدغات واللسعات السامة والتعرّضات البيئية', subtitle: 'Venomous Bites, Stings & Environmental Exposure · فصل 44', icon: '🐍', ready: false },
+  { file: 'chronic-wounds.js',            cat: 'burns', title: 'تدبير الجروح المزمنة', subtitle: 'Management of Chronic Wounds · فصل 45', icon: '🦶', ready: true },
+  // ===== العناية المشدّدة وإدارة الكوارث (46–48) =====
+  { file: 'criticalcare.js',             cat: 'critcare', title: 'العناية الجراحية المشدّدة', subtitle: 'Surgical Critical Care · فصل 46', icon: '🫀', ready: true },
+  { file: 'icu-procedures.js',            cat: 'critcare', title: 'نقل إجراءات غرفة العمليات إلى العناية المشدّدة', subtitle: 'OR Procedures in the ICU · فصل 47', icon: '🛏️', ready: true },
+  { file: 'disaster-management.js',       cat: 'critcare', title: 'دور الجرّاح في إدارة الكوارث', subtitle: 'The Surgeon’s Role in Disaster Management · فصل 48', icon: '🌪️', ready: false },
+  // ===== الزرع والمناعة والطب التجديدي (49–59) =====
+  { file: 'transplant-immunobiology.js',  cat: 'transplant', title: 'المناعة الحيوية للزرع وكبت المناعة', subtitle: 'Transplantation Immunobiology · فصل 49', icon: '🧬', ready: false },
+  { file: 'regenerative-medicine.js',     cat: 'transplant', title: 'الطب التجديدي وتطبيقاته في الجراحة', subtitle: 'Regenerative Medicine · فصل 50', icon: '♻️', ready: false },
+  { file: 'transplant-considerations.js', cat: 'transplant', title: 'الاعتبارات الجراحية لدى مرضى الزرع', subtitle: 'Considerations in Transplant Patients · فصل 51', icon: '🔄', ready: false },
+  { file: 'kidney-transplant.js',         cat: 'transplant', title: 'زرع الكلية', subtitle: 'Kidney Transplantation · فصل 52', icon: '🫘', ready: false },
+  { file: 'liver-transplant.js',          cat: 'transplant', title: 'زرع الكبد', subtitle: 'Liver Transplantation · فصل 53', icon: '🟤', ready: false },
+  { file: 'pancreas-transplant.js',       cat: 'transplant', title: 'زرع البنكرياس', subtitle: 'Pancreas Transplantation · فصل 54', icon: '🔶', ready: false },
+  { file: 'islet-transplant.js',          cat: 'transplant', title: 'زرع الجزر (خلايا لانغرهانس)', subtitle: 'Islet Transplantation · فصل 55', icon: '🟡', ready: false },
+  { file: 'small-bowel-transplant.js',    cat: 'transplant', title: 'زرع الأمعاء الدقيقة', subtitle: 'Small Bowel Transplantation · فصل 56', icon: '🧶', ready: false },
+  { file: 'heart-transplant.js',          cat: 'transplant', title: 'زرع القلب', subtitle: 'Heart Transplantation · فصل 57', icon: '🫀', ready: false },
+  { file: 'lung-transplant.js',           cat: 'transplant', title: 'زرع الرئة', subtitle: 'Lung Transplantation · فصل 58', icon: '🫁', ready: false },
+  { file: 'soft-tissue-transplant.js',    cat: 'transplant', title: 'زرع النسج الرخوة', subtitle: 'Soft Tissue Transplantation · فصل 59', icon: '🧩', ready: false },
+  // ===== الأورام: المبادئ والجلد والنسج الرخوة (60–65) =====
+  { file: 'tumor-biology.js',             cat: 'onco', title: 'بيولوجيا الأورام والواسمات الورمية', subtitle: 'Tumor Biology & Tumor Markers · فصل 60', icon: '🧪', ready: false },
+  { file: 'tumor-immunology.js',          cat: 'onco', title: 'مناعة الأورام والمعالجة المناعية', subtitle: 'Tumor Immunology & Immunotherapy · فصل 61', icon: '🛡️', ready: false },
+  { file: 'cancer-considerations.js',     cat: 'onco', title: 'الاعتبارات الجراحية لدى مرضى السرطان', subtitle: 'Surgical Considerations in Cancer Patients · فصل 62', icon: '🎗️', ready: false },
+  { file: 'melanoma.js',                  cat: 'onco', title: 'الميلانوما والخباثات الجلدية', subtitle: 'Melanoma & Cutaneous Malignancies · فصل 63', icon: '🌑', ready: false },
+  { file: 'sarcoma.js',                   cat: 'onco', title: 'ساركومات النسج الرخوة وخلف الصفاق والعظم', subtitle: 'Sarcomas of Soft Tissue, Retroperitoneum & Bone · فصل 64', icon: '🦴', ready: false },
+  { file: 'gist.js',                      cat: 'onco', title: 'الأورام اللحمية المعدية المعوية (GIST)', subtitle: 'Gastrointestinal Stromal Tumors · فصل 65', icon: '🧫', ready: false },
+  // ===== أورام الرأس والعنق والثدي والصفاق والطحال (66–72) =====
+  { file: 'head-neck-benign.js',          cat: 'onco2', title: 'الأمراض السليمة للرأس والعنق', subtitle: 'Benign Diseases of Head & Neck · فصل 66', icon: '👤', ready: false },
+  { file: 'head-neck-cancer.js',          cat: 'onco2', title: 'سرطان الرأس والعنق', subtitle: 'Head & Neck Cancer · فصل 67', icon: '🎗️', ready: false },
+  { file: 'breast.js',                    cat: 'onco2', title: 'أمراض الثدي', subtitle: 'Diseases of the Breast · فصل 68', icon: '🩷', ready: false },
+  { file: 'plastic-cancer-surgery.js',    cat: 'onco2', title: 'اعتبارات الجراحة التجميلية في جراحة السرطان', subtitle: 'Plastic Surgical Considerations in Cancer · فصل 69', icon: '✂️', ready: false },
+  { file: 'peritoneal-hipec.js',          cat: 'onco2', title: 'الخباثة الصفاقية والعلاج الحراري داخل الصفاق (HIPEC)', subtitle: 'Peritoneal Malignancy & HIPEC · فصل 70', icon: '💧', ready: false },
+  { file: 'lymphadenopathy.js',           cat: 'onco2', title: 'مقاربة الجرّاح لاعتلال العقد اللمفية', subtitle: 'The Surgeon’s Approach to Lymphadenopathy · فصل 71', icon: '🫧', ready: false },
+  { file: 'spleen.js',                    cat: 'onco2', title: 'الطحال', subtitle: 'The Spleen · فصل 72', icon: '🟣', ready: false },
+  // ===== الغدد الصمّ (73–78) =====
+  { file: 'thyroid.js',                   cat: 'endocrine', title: 'الغدة الدرقية', subtitle: 'The Thyroid · فصل 73', icon: '🦋', ready: false },
+  { file: 'parathyroid.js',               cat: 'endocrine', title: 'الغدد جارات الدرقية', subtitle: 'Parathyroid · فصل 74', icon: '🧊', ready: false },
+  { file: 'adrenal.js',                   cat: 'endocrine', title: 'الغدد الكظرية', subtitle: 'The Adrenal Glands · فصل 75', icon: '🔺', ready: false },
+  { file: 'pnet.js',                      cat: 'endocrine', title: 'أورام البنكرياس الصمّاوية العصبية', subtitle: 'Pancreatic Neuroendocrine Tumors · فصل 76', icon: '🔶', ready: false },
+  { file: 'carcinoid.js',                 cat: 'endocrine', title: 'الأورام الصمّاوية العصبية (السرطاوية)', subtitle: 'Neuroendocrine Neoplasms (Carcinoid) · فصل 77', icon: '🧫', ready: false },
+  { file: 'men-syndromes.js',             cat: 'endocrine', title: 'متلازمات الأورام الصمّاوية المتعددة (MEN)', subtitle: 'Multiple Endocrine Neoplasia Syndromes · فصل 78', icon: '🧬', ready: false },
+  // ===== الفتوق (79–82) =====
+  { file: 'hernia-preop.js',              cat: 'hernia', title: 'التدبير قبل الجراحي لمريض الفتق', subtitle: 'Preoperative Management of the Hernia Patient · فصل 79', icon: '📋', ready: false },
+  { file: 'ventral-hernia.js',            cat: 'hernia', title: 'الفتوق البطنية (الأمامية)', subtitle: 'Ventral Hernias · فصل 80', icon: '🕳️', ready: false },
+  { file: 'atypical-hernia.js',           cat: 'hernia', title: 'فتوق جدار البطن: المواضع غير النمطية', subtitle: 'Atypical Abdominal Wall Hernias · فصل 81', icon: '🕳️', ready: false },
+  { file: 'inguinal-hernia.js',           cat: 'hernia', title: 'الفتوق الإربية', subtitle: 'Inguinal Hernias · فصل 82', icon: '🩹', ready: false },
+  // ===== الجهاز الهضمي والكبد والبنكرياس والبطن (83–99) =====
+  { file: 'esophagus-benign.js',          cat: 'gi', title: 'اضطرابات المريء السليمة', subtitle: 'Benign Esophageal Disorders · فصل 83', icon: '🥢', ready: false },
+  { file: 'esophageal-cancer.js',         cat: 'gi', title: 'سرطان المريء', subtitle: 'Esophageal Cancer · فصل 84', icon: '🎗️', ready: false },
+  { file: 'acute-abdomen.js',             cat: 'gi', title: 'البطن الحاد', subtitle: 'The Acute Abdomen · فصل 85', icon: '🚨', ready: false },
+  { file: 'stomach.js',                   cat: 'gi', title: 'المعدة', subtitle: 'Stomach · فصل 86', icon: '🍽️', ready: false },
+  { file: 'gastric-cancer.js',            cat: 'gi', title: 'سرطان المعدة', subtitle: 'Gastric Cancer · فصل 87', icon: '🎗️', ready: false },
+  { file: 'biliary.js',                   cat: 'gi', title: 'الجهاز الصفراوي', subtitle: 'Biliary System · فصل 88', icon: '🟢', ready: false },
+  { file: 'liver.js',                     cat: 'gi', title: 'الكبد', subtitle: 'The Liver · فصل 89', icon: '🟤', ready: false },
+  { file: 'liver-secondary-tumors.js',    cat: 'gi', title: 'الأورام الثانوية للكبد', subtitle: 'Secondary Tumors of the Liver · فصل 90', icon: '🎯', ready: false },
+  { file: 'small-intestine.js',           cat: 'gi', title: 'الأمعاء الدقيقة', subtitle: 'Small Intestine · فصل 91', icon: '🧶', ready: false },
+  { file: 'exocrine-pancreas.js',         cat: 'gi', title: 'البنكرياس خارجي الإفراز', subtitle: 'Exocrine Pancreas · فصل 92', icon: '🔶', ready: false },
+  { file: 'pancreatic-cancer.js',         cat: 'gi', title: 'سرطان البنكرياس', subtitle: 'Pancreatic Cancer · فصل 93', icon: '🎗️', ready: false },
+  { file: 'appendix.js',                  cat: 'gi', title: 'الزائدة الدودية', subtitle: 'The Appendix · فصل 94', icon: '🪱', ready: false },
+  { file: 'colon-rectum.js',              cat: 'gi', title: 'القولون والمستقيم', subtitle: 'Colon & Rectum · فصل 95', icon: '🌀', ready: false },
+  { file: 'colorectal-anal-cancer.js',    cat: 'gi', title: 'سرطانات القولون والمستقيم والشرج', subtitle: 'Cancers of Colon, Rectum & Anus · فصل 96', icon: '🎗️', ready: false },
+  { file: 'anorectal-benign.js',          cat: 'gi', title: 'الاضطرابات الشرجية المستقيمية السليمة', subtitle: 'Benign Anorectal Disorders · فصل 97', icon: '🩹', ready: false },
+  { file: 'gi-hemorrhage.js',             cat: 'gi', title: 'النزف الهضمي الحاد', subtitle: 'Acute Gastrointestinal Hemorrhage · فصل 98', icon: '🩸', ready: false },
+  { file: 'morbid-obesity.js',            cat: 'gi', title: 'البدانة المرضية', subtitle: 'Morbid Obesity · فصل 99', icon: '⚖️', ready: false },
+  // ===== الجراحة الوعائية (100–109) =====
+  { file: 'hemostasis.js',     cat: 'vascular', title: 'الإرقاء والتخثّر', subtitle: 'Hemostasis & Thrombosis · فصل 100', icon: '🩸', ready: true },
+  { file: 'carotid.js',                   cat: 'vascular', title: 'التدبير المعاصر لداء السباتي', subtitle: 'Contemporary Management of Carotid Disease · فصل 101', icon: '🧠', ready: false },
+  { file: 'aortic.js',                    cat: 'vascular', title: 'داء الأبهر', subtitle: 'Aortic Disease · فصل 102', icon: '🔴', ready: false },
+  { file: 'peripheral-occlusive.js',      cat: 'vascular', title: 'الداء الانسدادي المحيطي', subtitle: 'Peripheral Occlusive Disease · فصل 103', icon: '🦵', ready: false },
+  { file: 'amputations.js',               cat: 'vascular', title: 'بتر الأطراف في العصر الحديث', subtitle: 'Extremity Amputations · فصل 104', icon: '✂️', ready: false },
+  { file: 'peripheral-aneurysm.js',       cat: 'vascular', title: 'داء أمّهات الدم المحيطية', subtitle: 'Peripheral Aneurysmal Disease · فصل 105', icon: '🎈', ready: false },
+  { file: 'visceral-ischemia.js',         cat: 'vascular', title: 'متلازمات الإقفار الحشوي (المساريقي الحاد والمزمن)', subtitle: 'Visceral Ischemic Syndromes · فصل 106', icon: '🍽️', ready: false },
+  { file: 'dialysis-access.js',           cat: 'vascular', title: 'الوصول الوعائي للتحال (الديال)', subtitle: 'Dialysis Access · فصل 107', icon: '💉', ready: false },
+  { file: 'venous-disease.js',            cat: 'vascular', title: 'الداء الوريدي', subtitle: 'Venous Disease · فصل 108', icon: '🦵', ready: false },
+  { file: 'lymphatics.js',                cat: 'vascular', title: 'الأوعية اللمفية', subtitle: 'The Lymphatics · فصل 109', icon: '🫧', ready: false },
+  // ===== الصدر والقلب (110–116) =====
+  { file: 'thoracic.js',                  cat: 'cardiothoracic', title: 'الرئة وجدار الصدر والجنبة والمنصف', subtitle: 'Lung, Chest Wall, Pleura & Mediastinum · فصل 110', icon: '🫁', ready: false },
+  { file: 'cad.js',                       cat: 'cardiothoracic', title: 'الداء القلبي المكتسب: داء الشرايين الإكليلية', subtitle: 'Acquired Heart Disease: CAD · فصل 111', icon: '🫀', ready: false },
+  { file: 'valvular.js',                  cat: 'cardiothoracic', title: 'الداء القلبي المكتسب: الصمّامات', subtitle: 'Acquired Heart Disease: Valvular · فصل 112', icon: '🫀', ready: false },
+  { file: 'congenital-heart.js',          cat: 'cardiothoracic', title: 'الداء القلبي الخلقي', subtitle: 'Congenital Heart Disease · فصل 113', icon: '🫀', ready: false },
+  { file: 'pulmonary-embolism.js',        cat: 'cardiothoracic', title: 'الصمّة الرئوية: الحادة والمزمنة', subtitle: 'Pulmonary Embolism · فصل 114', icon: '🫁', ready: false },
+  { file: 'percutaneous-heart.js',        cat: 'cardiothoracic', title: 'الإجراءات القلبية عبر الجلد', subtitle: 'Percutaneous Heart Procedures · فصل 115', icon: '🩺', ready: false },
+  { file: 'ecmo.js',                      cat: 'cardiothoracic', title: 'تطوّرات الأكسجة الغشائية خارج الجسم (ECMO)', subtitle: 'Advances in ECMO · فصل 116', icon: '🌀', ready: false },
+  // ===== اختصاصات جراحية (117–121) =====
+  { file: 'pediatric-surgery.js',         cat: 'specialties', title: 'جراحة الأطفال', subtitle: 'Pediatric Surgery · فصل 117', icon: '🧒', ready: false },
+  { file: 'maternal-fetal.js',            cat: 'specialties', title: 'الجراحة الأمومية الجنينية', subtitle: 'Maternal-Fetal Surgery · فصل 118', icon: '🤰', ready: false },
+  { file: 'hand-surgery.js',              cat: 'specialties', title: 'جراحة اليد', subtitle: 'Hand Surgery · فصل 119', icon: '✋', ready: false },
+  { file: 'gynecologic-surgery.js',       cat: 'specialties', title: 'جراحة النسائية', subtitle: 'Gynecologic Surgery · فصل 120', icon: '🌸', ready: false },
+  { file: 'urologic-surgery.js',          cat: 'specialties', title: 'الجراحة البولية', subtitle: 'Urologic Surgery · فصل 121', icon: '🚹', ready: false },
+];
+
+/* مجالات الامتحان (المخطّط) — كل مجال يجمع كل الوحدات المتعلّقة به (قد تتكرّر وحدة في أكثر من مجال) */
+const EXAM_DOMAINS = [
+  { id: 'basic',      weight: '25%', label: 'التشريح والفيزيولوجيا والجنين والتشريح المرضي',
+    files: ['general-pathology.js','surgical-anatomy.js','inflammation.js','fluids.js','shock.js','nutrition.js','hemostasis.js','wound-healing.js'] },
+  { id: 'fluids',     weight: '15%', label: 'السوائل والشوارد والتوازن الحمضي القلوي والتغذية',
+    files: ['fluids.js','nutrition.js'] },
+  { id: 'shock',      weight: '10%', label: 'الصدمة والإرقاء ونقل الدم',
+    files: ['shock.js','hemostasis.js'] },
+  { id: 'anesthesia', weight: '15%', label: 'التخدير والتسكين والعناية المشدّدة',
+    files: ['anesthesia.js','criticalcare.js','icu-procedures.js'] },
+  { id: 'burns',      weight: '5%',  label: 'الحروق',
+    files: ['burns.js'] },
+  { id: 'wounds',     weight: '5%',  label: 'الجروح والانتانات الجراحية ومعالجتها',
+    files: ['wound-healing.js','soft-tissue-infections.js','ssi.js','chronic-wounds.js'] },
+  { id: 'postop',     weight: '10%', label: 'متابعة المريض بعد العمل الجراحي',
+    files: ['complications.js','eras.js','preop-principles.js'] },
+  { id: 'ethics',     weight: '5%',  label: 'أخلاقيات الطب ومهارات التواصل والتوثيق الطبي',
+    files: ['ethics-professionalism.js'] }
+];
+
+let multiMode = false;
+let selectedFiles = new Set();
+let loadedLectures = []; // [{ data, file, meta }]
+let combinedTabs = [];
+let currentDepth = 'full'; // 'full' = كامل · 'important' = المهم · 'points' = نقاط
+let libMode = 'chapters';  // 'chapters' = حسب فصول الكتاب · 'exam' = حسب مجالات الامتحان
+
+/* ============================================================
+   QUIZ STATE (kept global so onclick handlers work)
+   ============================================================ */
+let questions = [];
+let answered = {};
+let correctCount = 0;
+let questionsRendered = false;
+let quizInitialized = false;
+
+/* ============================================================
+   BLOCK RENDERER
+   ============================================================ */
+function renderBlocks(blocks) {
+  if (!blocks) return '';
+  return blocks.map(renderBlock).join('');
+}
+
+/* ثنائي اللغة: القيمة إما نص عادي (يظهر بكل اللغات) أو كائن {en, ar} */
+function t(v) {
+  if (v == null) return '';
+  if (typeof v === 'string') return v;
+  if (typeof v === 'object' && (v.en != null || v.ar != null)) {
+    return '<span class="i18n-en">' + (v.en || '') + '</span>' +
+           '<span class="i18n-ar">' + (v.ar || '') + '</span>';
+  }
+  return '' + v;
+}
+
+/* ============================================================
+   فلترة المحتوى حسب النسخة (العمق)
+   full = كامل · important = الفقرات عالية العائد · points = جداول/خرائط
+   ============================================================ */
+function blockHasHY(b) {
+  if (!b || typeof b !== 'object') return false;
+  if (b.hy) return true;
+  if (Array.isArray(b.blocks) && b.blocks.some(blockHasHY)) return true;
+  if (Array.isArray(b.cards) && b.cards.some(c => c && (c.hy || (Array.isArray(c.blocks) && c.blocks.some(blockHasHY))))) return true;
+  return false;
+}
+var POINTS_TYPES = { table: 1, mindmap: 1, 'compare-grid': 1 };
+function filterBlocksByDepth(blocks, depth) {
+  if (!Array.isArray(blocks)) return blocks;
+  if (depth === 'important') return blocks.filter(b => b && typeof b === 'object' && blockHasHY(b));
+  if (depth === 'points') return blocks.filter(b => b && typeof b === 'object' && POINTS_TYPES[b.type]);
+  return blocks; // full
+}
+
+function renderBlock(block) {
+  if (typeof block === 'string') return block;
+  if (!block || !block.type) return '';
+
+  const style = block.inlineStyle ? ' style="' + block.inlineStyle + '"' : '';
+  let html = '';
+
+  switch (block.type) {
+    case 'heading':
+      html = '<h3' + style + '>' + t(block.text) + '</h3>';
+      break;
+
+    case 'subheading':
+      html = '<h4' + style + '>' + t(block.text) + '</h4>';
+      break;
+
+    case 'paragraph':
+      html = '<p' + style + '>' + t(block.html) + '</p>';
+      break;
+
+    case 'list': {
+      const cls = block.style === 'fancy' ? ' class="fancy"' : '';
+      const items = (block.items || []).map(it => '<li>' + t(it) + '</li>').join('');
+      html = '<ul' + cls + style + '>' + items + '</ul>';
+      break;
+    }
+
+    case 'ordered-list': {
+      const items = (block.items || []).map(it => '<li>' + t(it) + '</li>').join('');
+      html = '<ol' + style + '>' + items + '</ol>';
+      break;
+    }
+
+    case 'card': {
+      let cls = 'card';
+      if (block.highlight) cls += ' card-highlight';
+      const title = block.title ? '<h4 style="margin-top:0">' + t(block.title) + '</h4>' : '';
+      html = '<div class="' + cls + '"' + style + '>' + title + renderBlocks(block.blocks) + '</div>';
+      break;
+    }
+
+    case 'info-box': {
+      let cls = 'info-box';
+      if (block.variant && block.variant !== 'default') cls += ' ' + block.variant;
+      const inner = block.html != null ? t(block.html) : renderBlocks(block.blocks);
+      html = '<div class="' + cls + '"' + style + '>' + inner + '</div>';
+      break;
+    }
+
+    case 'flow-steps': {
+      html = (block.steps || []).map((step, i) =>
+        '<div class="flow-step"><div class="flow-step-num">' + (i + 1) + '</div><div>' + t(step) + '</div></div>'
+      ).join('');
+      break;
+    }
+
+    case 'compare-grid': {
+      // متسامح مع الشكلين: cards/columns و blocks/items
+      const cardBody = (c) => c.blocks ? renderBlocks(c.blocks)
+        : (Array.isArray(c.items) ? renderBlock({ type: 'list', style: 'fancy', items: c.items }) : '');
+      const cards = (block.cards || block.columns || []).map(c => {
+        if (c.plain) {
+          const cs = c.inlineStyle ? ' style="' + c.inlineStyle + '"' : '';
+          const head = c.title ? '<h4>' + t(c.title) + '</h4>' : '';
+          return '<div' + cs + '>' + head + cardBody(c) + '</div>';
+        }
+        let ccls = 'compare-card';
+        if (c.variant) ccls += ' ' + c.variant;
+        const head = c.title ? '<h4>' + t(c.title) + '</h4>' : '';
+        return '<div class="' + ccls + '">' + head + cardBody(c) + '</div>';
+      }).join('');
+      html = '<div class="compare-grid"' + style + '>' + cards + '</div>';
+      break;
+    }
+
+    case 'table': {
+      const headers = (block.headers || []).map(h => '<th>' + t(h) + '</th>').join('');
+      const rows = (block.rows || []).map(row =>
+        '<tr>' + row.map(cell => '<td>' + t(cell) + '</td>').join('') + '</tr>'
+      ).join('');
+      const cap = block.caption ? '<div class="table-caption">' + t(block.caption) + '</div>' : '';
+      html = cap + '<div class="table-wrap"><table><thead><tr>' + headers + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+      break;
+    }
+
+    case 'mindmap': {
+      const branches = (block.branches || []).map(br =>
+        '<div class="mindmap-branch"><h5><span class="icon">' + br.icon + '</span>' + t(br.title) + '</h5><ul>' +
+        (br.items || []).map(it => '<li>' + t(it) + '</li>').join('') +
+        '</ul></div>'
+      ).join('');
+      html = '<div class="mindmap"><div class="mindmap-center">' + t(block.center) + '</div><div class="mindmap-branches">' + branches + '</div></div>';
+      break;
+    }
+
+    case 'html':
+      html = block.html || '';
+      break;
+
+    default:
+      console.warn('Unknown block type:', block.type);
+      return '';
+  }
+
+  // تمييز الفقرات عالية العائد للامتحان
+  if (block.hy) {
+    const tag = (typeof block.hy === 'string') ? block.hy : '★ عالي العائد للامتحان';
+    html = '<div class="hy"><span class="hy-badge">' + tag + '</span>' + html + '</div>';
+  }
+  return html;
+}
+
+/* ============================================================
+   LIBRARY RENDERER
+   ============================================================ */
+function buildLectureCard(lec, idx) {
+  const card = document.createElement('div');
+  card.className = 'lecture-card' + (lec.ready ? '' : ' not-ready');
+  card.dataset.file = lec.file;
+  card.innerHTML =
+    '<div class="lec-num">' + idx + '</div>' +
+    '<div class="lec-check"></div>' +
+    '<div class="lec-icon">' + lec.icon + '</div>' +
+    '<div class="lec-title">' + lec.title + '</div>' +
+    '<div class="lec-subtitle">' + lec.subtitle + '</div>' +
+    (lec.ready
+      ? '<button class="lec-open">📖 فتح الفصل</button>'
+      : '<span class="lec-soon">⏳ قيد التحضير</span>');
+  if (lec.ready) {
+    card.addEventListener('click', () => {
+      if (multiMode) toggleSelect(lec.file, card);
+      else openLectures([lec.file]);
+    });
+  }
+  return card;
+}
+
+function renderLibrary() {
+  document.getElementById('libCount').textContent = LECTURES.filter(l => l.ready).length + ' / ' + LECTURES.length;
+  if (libMode === 'exam') return renderLibraryExam();
+
+  const host = document.getElementById('lecturesGrid');
+  host.innerHTML = '';
+  host.classList.remove('lectures-grid'); // الحاوية الأم تصير عمودية، والشبكات داخل كل مجموعة
+  let globalIdx = 0;
+
+  CATEGORIES.forEach(cat => {
+    const lecs = LECTURES.filter(l => l.cat === cat.id);
+
+    const divider = document.createElement('div');
+    divider.className = 'cat-divider' + (cat.pending ? ' pending' : '');
+    divider.innerHTML =
+      '<span class="cat-label">' + cat.label + '</span>' +
+      '<span class="cat-weight">' + cat.weight + '</span>';
+    host.appendChild(divider);
+
+    if (lecs.length === 0) {
+      const ph = document.createElement('div');
+      ph.className = 'cat-placeholder';
+      ph.textContent = cat.note || 'قيد الإضافة';
+      host.appendChild(ph);
+      return;
+    }
+
+    const grid = document.createElement('div');
+    grid.className = 'lectures-grid';
+    lecs.forEach(lec => { globalIdx++; grid.appendChild(buildLectureCard(lec, globalIdx)); });
+    host.appendChild(grid);
+  });
+}
+
+/* وضع الامتحان: مجالات المخطّط كأكورديون — تكبس على المجال فيفتح وحداته */
+function renderLibraryExam() {
+  const host = document.getElementById('lecturesGrid');
+  host.innerHTML = '';
+  host.classList.remove('lectures-grid');
+
+  EXAM_DOMAINS.forEach(dom => {
+    const lecs = dom.files.map(f => LECTURES.find(l => l.file === f)).filter(Boolean);
+    const readyN = lecs.filter(l => l.ready).length;
+
+    const head = document.createElement('div');
+    head.className = 'cat-divider exam-domain-head collapsed';
+    head.innerHTML =
+      '<span class="exam-chevron">▼</span>' +
+      '<span class="cat-label">' + dom.label + '</span>' +
+      '<span class="exam-count">' + readyN + ' وحدة</span>' +
+      '<span class="cat-weight">' + dom.weight + '</span>';
+
+    const body = document.createElement('div');
+    body.className = 'lectures-grid exam-domain-body hidden-body';
+    lecs.forEach((lec, i) => body.appendChild(buildLectureCard(lec, i + 1)));
+
+    head.addEventListener('click', () => {
+      head.classList.toggle('collapsed');
+      body.classList.toggle('hidden-body');
+    });
+
+    host.appendChild(head);
+    host.appendChild(body);
+  });
+}
+
+function setLibMode(mode) {
+  libMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  const hint = document.getElementById('libModeHint');
+  if (hint) hint.textContent = mode === 'exam' ? 'مرتّبة حسب مجالات الامتحان' : 'مرتّبة حسب أقسام الكتاب';
+  renderLibrary();
+}
+
+function toggleMultiMode() {
+  multiMode = !multiMode;
+  document.getElementById('libraryView').classList.toggle('multi-mode', multiMode);
+  document.getElementById('multiToggleBtn').textContent = multiMode ? 'إلغاء' : 'اختيار متعدد';
+  document.getElementById('openSelectedBtn').style.display = multiMode ? '' : 'none';
+  if (!multiMode) {
+    selectedFiles.clear();
+    document.querySelectorAll('.lecture-card.selected').forEach(c => c.classList.remove('selected'));
+    document.getElementById('selectedCount').textContent = '0';
+  }
+}
+
+function toggleSelect(file, card) {
+  if (selectedFiles.has(file)) {
+    selectedFiles.delete(file);
+    card.classList.remove('selected');
+  } else {
+    selectedFiles.add(file);
+    card.classList.add('selected');
+  }
+  document.getElementById('selectedCount').textContent = selectedFiles.size;
+}
+
+function openSelected() {
+  if (selectedFiles.size === 0) {
+    alert('اختر محاضرة وحدة على الأقل');
+    return;
+  }
+  openLectures(Array.from(selectedFiles));
+}
+
+function backToLibrary() {
+  document.getElementById('lectureView').classList.remove('active');
+  document.getElementById('libraryView').classList.remove('hidden');
+  document.getElementById('pageTitle').textContent = 'مكتبة البورد الجراحي - MY EXAMS';
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+/* تبديل لغة العرض: 'ar' = الترجمة الطبية العربية · 'en' = النص الإنكليزي الأصلي */
+function setLang(l) {
+  const view = document.getElementById('lectureView');
+  if (view) view.setAttribute('data-lang', l);
+  const ar = document.getElementById('btnLangAr');
+  const en = document.getElementById('btnLangEn');
+  if (ar) ar.classList.toggle('active', l === 'ar');
+  if (en) en.classList.toggle('active', l === 'en');
+  try { localStorage.setItem('lib_lang', l); } catch (e) {}
+}
+
+function applySavedLang() {
+  let l = 'ar';
+  try { l = localStorage.getItem('lib_lang') || 'ar'; } catch (e) {}
+  setLang(l);
+}
+
+/* تبديل النسخة (العمق): full / important / points */
+function setDepth(d) {
+  currentDepth = d;
+  document.querySelectorAll('.depth-btn').forEach(b => b.classList.toggle('active', b.dataset.depth === d));
+  try { localStorage.setItem('lib_depth', d); } catch (e) {}
+  // إعادة عرض الفصل المفتوح فوراً بالنسخة الجديدة
+  const lv = document.getElementById('lectureView');
+  if (lv && lv.classList.contains('active') && loadedLectures.length) {
+    if (loadedLectures.length === 1) renderSingleLecture(loadedLectures[0].data);
+    else renderCombinedLectures(loadedLectures);
+    applySavedLang();
+  }
+}
+
+function applySavedDepth() {
+  let d = 'full';
+  try { d = localStorage.getItem('lib_depth') || 'full'; } catch (e) {}
+  currentDepth = d;
+  document.querySelectorAll('.depth-btn').forEach(b => b.classList.toggle('active', b.dataset.depth === d));
+}
+
+/* ============================================================
+   DYNAMIC LECTURE LOADING
+   ============================================================ */
+function loadLectureScript(file) {
+  return new Promise((resolve, reject) => {
+    window.LECTURE_DATA = null;
+    const old = document.querySelector('script[data-lec="' + file + '"]');
+    if (old) old.remove();
+    const script = document.createElement('script');
+    script.src = file + '?t=' + Date.now();
+    script.dataset.lec = file;
+    script.onload = () => {
+      const data = window.LECTURE_DATA;
+      window.LECTURE_DATA = null;
+      if (!data) reject(new Error('LECTURE_DATA غير موجود في ' + file));
+      else resolve(data);
+    };
+    script.onerror = () => reject(new Error('فشل تحميل الملف ' + file));
+    document.head.appendChild(script);
+  });
+}
+
+async function openLectures(files) {
+  document.getElementById('libraryView').classList.add('hidden');
+  document.getElementById('lectureView').classList.add('active');
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '<div class="loading">جاري تحميل المحاضرات...</div>';
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  loadedLectures = [];
+  try {
+    for (const file of files) {
+      const data = await loadLectureScript(file);
+      loadedLectures.push({ file, data });
+    }
+  } catch (err) {
+    main.innerHTML = '<div style="padding:40px;text-align:center;color:var(--red)"><h2>⚠ ' + err.message + '</h2></div>';
+    return;
+  }
+
+  if (loadedLectures.length === 1) {
+    renderSingleLecture(loadedLectures[0].data);
+  } else {
+    renderCombinedLectures(loadedLectures);
+  }
+  applySavedLang();
+}
+
+/* ============================================================
+   SINGLE LECTURE RENDERER
+   ============================================================ */
+function renderSingleLecture(data) {
+  const meta = data.meta || {};
+
+  document.getElementById('pageTitle').textContent = meta.pageTitle || meta.title || 'MY EXAMS';
+  document.getElementById('lecCurrentTitle').textContent = meta.title || '';
+  document.getElementById('heroBrand').textContent = meta.brand || '';
+  document.getElementById('heroTitle').textContent = meta.title || '';
+  document.getElementById('heroSubtitle').textContent = meta.subtitle || '';
+  const heroMeta = document.getElementById('heroMeta');
+  heroMeta.innerHTML = '';
+  (meta.metaItems || []).forEach(item => {
+    const span = document.createElement('span');
+    span.className = 'meta-item';
+    span.textContent = (item.icon ? item.icon + ' ' : '') + (item.text || '');
+    heroMeta.appendChild(span);
+  });
+  const depthLabels = { full: 'النسخة: كاملة', important: 'النسخة: المهم', points: 'النسخة: نقاط' };
+  const vChip = document.createElement('span');
+  vChip.className = 'meta-item';
+  vChip.textContent = '🔖 ' + (depthLabels[currentDepth] || '');
+  heroMeta.appendChild(vChip);
+
+  const footer = meta.footer || {};
+  document.getElementById('footerBrand').textContent = footer.brand || '';
+  document.getElementById('footerLine1').textContent = footer.line1 || '';
+  document.getElementById('footerLine2').textContent = footer.line2 || '';
+
+  const depth = currentDepth;
+  // الأقسام المرئية بعد الفلترة حسب النسخة
+  const visible = (data.sections || [])
+    .map(s => ({ s: s, blocks: filterBlocksByDepth(s.blocks, depth) }))
+    .filter(o => depth === 'full' ? true : (o.blocks && o.blocks.length > 0));
+
+  // قسم «أهم النقاط» يُولَّد تلقائياً من data.keypoints ويظهر في كل النسخ (قلب نسخة «نقاط»)
+  if (data.keypoints && (data.keypoints.branches || []).length) {
+    const kpSection = {
+      id: 'keypoints',
+      title: { en: 'Key Points — Rapid Review', ar: 'أهم النقاط — مراجعة سريعة' },
+      intro: null,
+      blocks: [{ type: 'mindmap', center: data.keypoints.center, branches: data.keypoints.branches }]
+    };
+    visible.unshift({ s: kpSection, blocks: kpSection.blocks });
+  }
+
+  const visibleIds = {};
+  visible.forEach(o => { visibleIds[o.s.id] = true; });
+
+  const navTabs = document.getElementById('navTabs');
+  navTabs.innerHTML = '';
+  let firstTab = true;
+  const addTab = (id, html) => {
+    const btn = document.createElement('button');
+    btn.className = 'nav-tab' + (firstTab ? ' active' : '');
+    btn.dataset.section = id;
+    btn.innerHTML = html;
+    navTabs.appendChild(btn);
+    firstTab = false;
+  };
+  if (visibleIds['keypoints']) addTab('keypoints', '🧠 ' + t({ en: 'Key Points', ar: 'أهم النقاط' }));
+  (data.tabs || []).forEach(tab => {
+    if (tab.id === 'quiz' || tab.id === 'keypoints' || !visibleIds[tab.id]) return;
+    addTab(tab.id, (tab.icon ? tab.icon + ' ' : '') + t(tab.label));
+  });
+
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '';
+  let firstSec = true;
+  visible.forEach(o => {
+    const section = o.s;
+    const sec = document.createElement('section');
+    sec.className = 'section' + (firstSec ? ' active' : '');
+    sec.id = section.id;
+    let html = '<h2>' + t(section.title) + '</h2>';
+    if (section.intro && depth !== 'points') html += '<p class="section-intro">' + t(section.intro) + '</p>';
+    html += renderBlocks(o.blocks);
+    sec.innerHTML = html;
+    main.appendChild(sec);
+    firstSec = false;
+  });
+
+  questions = data.quiz || [];
+  if (questions.length > 0) {
+    const quizTab = (data.tabs || []).find(tb => tb.id === 'quiz');
+    const qbtn = document.createElement('button');
+    const quizActive = firstTab; // فعّال فقط إذا ما في أقسام مرئية
+    qbtn.className = 'nav-tab' + (quizActive ? ' active' : '');
+    qbtn.dataset.section = 'quiz';
+    qbtn.innerHTML = (quizTab && quizTab.icon ? quizTab.icon + ' ' : '📝 ') + t(quizTab ? quizTab.label : 'بنك الأسئلة');
+    navTabs.appendChild(qbtn);
+    appendQuizSection(data.quizMeta || {}, main);
+    if (quizActive) {
+      const qs = document.getElementById('quiz');
+      if (qs) qs.classList.add('active');
+    }
+  }
+
+  resetQuizState();
+  setupTabs();
+}
+
+/* ============================================================
+   COMBINED (MULTI) LECTURES RENDERER
+   ============================================================ */
+function renderCombinedLectures(lectures) {
+  document.getElementById('pageTitle').textContent = 'محاضرات مجمّعة - MY EXAMS';
+  document.getElementById('lecCurrentTitle').textContent = lectures.length + ' محاضرات مجمّعة';
+  document.getElementById('heroBrand').textContent = 'M Y · E X A M S';
+  document.getElementById('heroTitle').textContent = 'محاضرات مجمّعة (' + lectures.length + ')';
+  document.getElementById('heroSubtitle').textContent = lectures.map(l => l.data.meta.title).join(' · ');
+  const depthLabelsC = { full: 'كاملة', important: 'المهم', points: 'نقاط' };
+  document.getElementById('heroMeta').innerHTML =
+    '<span class="meta-item">📚 ' + lectures.length + ' فصول</span>' +
+    '<span class="meta-item">🎓 البورد الجراحي</span>' +
+    '<span class="meta-item">🔖 النسخة: ' + (depthLabelsC[currentDepth] || '') + '</span>';
+  document.getElementById('footerBrand').textContent = 'M Y · E X A M S';
+  document.getElementById('footerLine1').textContent = 'منصة تحضير البورد الجراحي';
+  document.getElementById('footerLine2').textContent = 'فصول مجمّعة — المصدر: Sabiston Textbook of Surgery, 22nd ed.';
+
+  // Build combined tabs: each lecture becomes one top-level tab
+  const navTabs = document.getElementById('navTabs');
+  navTabs.innerHTML = '';
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '';
+
+  lectures.forEach((lec, lecIdx) => {
+    const data = lec.data;
+    const meta = data.meta || {};
+    const tabId = 'lec_' + lecIdx;
+
+    // Top tab for this lecture
+    const btn = document.createElement('button');
+    btn.className = 'nav-tab' + (lecIdx === 0 ? ' active' : '');
+    btn.dataset.section = tabId;
+    btn.textContent = '📖 ' + (meta.title || '');
+    navTabs.appendChild(btn);
+
+    // Container section for this lecture
+    const lecSec = document.createElement('section');
+    lecSec.className = 'section' + (lecIdx === 0 ? ' active' : '');
+    lecSec.id = tabId;
+
+    // Lecture divider header
+    let html = '<div class="lecture-divider">📖 ' + (meta.title || '') + '</div>';
+    html += '<p class="section-intro">' + (meta.subtitle || '') + '</p>';
+
+    // قسم «أهم النقاط» (يظهر في كل النسخ)
+    if (data.keypoints && (data.keypoints.branches || []).length) {
+      html += '<h2>' + t({ en: 'Key Points — Rapid Review', ar: 'أهم النقاط — مراجعة سريعة' }) + '</h2>';
+      html += renderBlock({ type: 'mindmap', center: data.keypoints.center, branches: data.keypoints.branches });
+    }
+    // Render sections of this lecture (filtered by current depth/version)
+    (data.sections || []).forEach((section) => {
+      const fblocks = filterBlocksByDepth(section.blocks, currentDepth);
+      if (currentDepth !== 'full' && (!fblocks || !fblocks.length)) return; // تجاوز الأقسام الفارغة
+      html += '<h2>' + t(section.title) + '</h2>';
+      if (section.intro && currentDepth !== 'points') html += '<p class="section-intro">' + t(section.intro) + '</p>';
+      html += renderBlocks(fblocks);
+    });
+
+    // Append quiz inline if exists
+    if ((data.quiz || []).length > 0) {
+      const qm = data.quizMeta || {};
+      html += '<h2 style="margin-top:35px">' + (qm.title || 'بنك الأسئلة') + '</h2>';
+      html += '<p class="section-intro">' + (qm.intro || '') + '</p>';
+      html += '<div id="quizBox_' + lecIdx + '"></div>';
+    }
+
+    lecSec.innerHTML = html;
+    main.appendChild(lecSec);
+
+    // Render the quiz of this lecture inline (independent state per lecture)
+    if ((data.quiz || []).length > 0) {
+      renderInlineQuiz(data.quiz, 'quizBox_' + lecIdx);
+    }
+  });
+
+  setupTabs();
+}
+
+/* Append the standalone quiz section (single-lecture mode) */
+function appendQuizSection(quizMeta, main) {
+  const quizSec = document.createElement('section');
+  quizSec.className = 'section';
+  quizSec.id = 'quiz';
+  quizSec.innerHTML =
+    '<h2>' + (quizMeta.title || 'بنك الأسئلة') + '</h2>' +
+    '<p class="section-intro">' + (quizMeta.intro || 'أسئلة مستخرجة من محتوى المحاضرة') + '</p>' +
+    '<div class="quiz-controls">' +
+      '<div class="quiz-stats">' +
+        '<div class="stat">السؤال: <strong id="currentQ">0</strong>/<strong id="totalQ">0</strong></div>' +
+        '<div class="stat">الصحيحة: <strong id="correctQ">0</strong></div>' +
+      '</div>' +
+      '<button class="btn" onclick="showAllAnswers()">كشف كل الإجابات</button>' +
+      '<button class="btn btn-outline" onclick="resetQuiz()">إعادة البدء</button>' +
+    '</div>' +
+    '<div class="score-display" id="scoreDisplay">' +
+      '<div>نتيجتك</div>' +
+      '<div class="big-score" id="finalScore">0%</div>' +
+      '<div id="scoreMsg"></div>' +
+    '</div>' +
+    '<div id="questionsContainer"></div>';
+  main.appendChild(quizSec);
+}
+
+function resetQuizState() {
+  questions = window.LECTURE_QUIZ_OVERRIDE || questions;
+  answered = {};
+  correctCount = 0;
+  questionsRendered = false;
+  quizInitialized = false;
+}
+
+/* ============================================================
+   QUIZ LOGIC
+   ============================================================ */
+/* ============================================================
+   INLINE QUIZ (used in combined-lectures view, independent state)
+   ============================================================ */
+function renderInlineQuiz(quizArr, containerId) {
+  const box = document.getElementById(containerId);
+  if (!box) return;
+  const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
+  const localAnswered = {};
+  let localCorrect = 0;
+
+  let cardsHtml = '';
+  quizArr.forEach((q, idx) => {
+    cardsHtml += '<div class="question-card" id="' + containerId + '_q_' + idx + '">';
+    cardsHtml += '<div class="q-header"><div style="display:flex;gap:10px;align-items:center;flex:1;flex-wrap:wrap"><div class="q-num">' + (idx + 1) + '</div><div class="q-type">' + q.type + ' - ' + q.category + '</div></div></div>';
+    if (q.case) cardsHtml += '<div class="case-text"><strong>📋 الحالة:</strong> ' + q.case + '</div>';
+    cardsHtml += '<div class="q-text">' + q.q + '</div>';
+
+    if (q.type === 'صح/خطأ') {
+      cardsHtml += '<div class="tf-options">';
+      q.options.forEach((opt, i) => {
+        cardsHtml += '<div class="tf-option" data-q="' + idx + '" data-i="' + i + '">' + opt + '</div>';
+      });
+      cardsHtml += '</div>';
+    } else {
+      cardsHtml += '<div class="options">';
+      q.options.forEach((opt, i) => {
+        cardsHtml += '<div class="option" data-q="' + idx + '" data-i="' + i + '"><div class="option-letter">' + letters[i] + '</div><div>' + opt + '</div></div>';
+      });
+      cardsHtml += '</div>';
+    }
+
+    cardsHtml += '<div class="explanation" id="' + containerId + '_exp_' + idx + '"><strong>✅ التفسير:</strong>' + q.exp + '</div>';
+    cardsHtml += '</div>';
+  });
+
+  box.innerHTML =
+    '<div class="quiz-controls">' +
+      '<div class="quiz-stats">' +
+        '<div class="stat">السؤال: <strong class="ic-cur">0</strong>/<strong>' + quizArr.length + '</strong></div>' +
+        '<div class="stat">الصحيحة: <strong class="ic-correct">0</strong></div>' +
+      '</div>' +
+    '</div>' +
+    cardsHtml;
+
+  box.addEventListener('click', function(e) {
+    const target = e.target.closest('.option, .tf-option');
+    if (!target) return;
+    const qIdx = parseInt(target.dataset.q);
+    const iIdx = parseInt(target.dataset.i);
+    if (localAnswered[qIdx] !== undefined) return;
+    localAnswered[qIdx] = iIdx;
+    const q = quizArr[qIdx];
+    const card = document.getElementById(containerId + '_q_' + qIdx);
+    card.querySelectorAll('.option, .tf-option').forEach((opt) => {
+      const optI = parseInt(opt.dataset.i);
+      if (optI === q.correct) opt.classList.add('correct');
+      else if (optI === iIdx && iIdx !== q.correct) opt.classList.add('wrong');
+      opt.style.pointerEvents = 'none';
+    });
+    document.getElementById(containerId + '_exp_' + qIdx).classList.add('show');
+    if (iIdx === q.correct) localCorrect++;
+    box.querySelector('.ic-correct').textContent = localCorrect;
+    box.querySelector('.ic-cur').textContent = Object.keys(localAnswered).length;
+  });
+}
+
+function renderQuestions() {
+  const container = document.getElementById('questionsContainer');
+  if (!container) return;
+  container.innerHTML = '';
+  document.getElementById('totalQ').textContent = questions.length;
+  document.getElementById('currentQ').textContent = '0';
+
+  const frag = document.createDocumentFragment();
+  const letters = ['أ', 'ب', 'ج', 'د', 'هـ'];
+
+  questions.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = 'q-' + idx;
+
+    let html = '<div class="q-header"><div style="display:flex;gap:10px;align-items:center;flex:1;flex-wrap:wrap"><div class="q-num">' + (idx + 1) + '</div><div class="q-type">' + q.type + ' - ' + q.category + '</div></div></div>';
+
+    if (q.case) {
+      html += '<div class="case-text"><strong>📋 الحالة:</strong> ' + q.case + '</div>';
+    }
+
+    html += '<div class="q-text">' + q.q + '</div>';
+
+    if (q.type === 'صح/خطأ') {
+      html += '<div class="tf-options">';
+      q.options.forEach((opt, i) => {
+        html += '<div class="tf-option" data-q="' + idx + '" data-i="' + i + '">' + opt + '</div>';
+      });
+      html += '</div>';
+    } else {
+      html += '<div class="options">';
+      q.options.forEach((opt, i) => {
+        html += '<div class="option" data-q="' + idx + '" data-i="' + i + '"><div class="option-letter">' + letters[i] + '</div><div>' + opt + '</div></div>';
+      });
+      html += '</div>';
+    }
+
+    html += '<div class="explanation" id="exp-' + idx + '"><strong>✅ التفسير:</strong>' + q.exp + '</div>';
+
+    card.innerHTML = html;
+    frag.appendChild(card);
+  });
+
+  container.appendChild(frag);
+
+  if (!questionsRendered) {
+    container.addEventListener('click', function(e) {
+      const target = e.target.closest('.option, .tf-option');
+      if (target) handleAnswer(target);
+    });
+    questionsRendered = true;
+  }
+}
+
+function handleAnswer(el) {
+  const qIdx = parseInt(el.dataset.q);
+  const iIdx = parseInt(el.dataset.i);
+
+  if (answered[qIdx] !== undefined) return;
+  answered[qIdx] = iIdx;
+
+  const q = questions[qIdx];
+  const card = document.getElementById('q-' + qIdx);
+
+  card.querySelectorAll('.option, .tf-option').forEach((opt) => {
+    const optI = parseInt(opt.dataset.i);
+    if (optI === q.correct) {
+      opt.classList.add('correct');
+    } else if (optI === iIdx && iIdx !== q.correct) {
+      opt.classList.add('wrong');
+    }
+    opt.style.pointerEvents = 'none';
+  });
+
+  document.getElementById('exp-' + qIdx).classList.add('show');
+
+  if (iIdx === q.correct) correctCount++;
+  document.getElementById('correctQ').textContent = correctCount;
+  document.getElementById('currentQ').textContent = Object.keys(answered).length;
+
+  if (Object.keys(answered).length === questions.length) {
+    showFinalScore();
+  }
+}
+
+function showFinalScore() {
+  const pct = Math.round((correctCount / questions.length) * 100);
+  document.getElementById('finalScore').textContent = pct + '%';
+  let msg = '';
+  if (pct >= 90) msg = '🎉 ممتاز! أداء استثنائي';
+  else if (pct >= 75) msg = '👏 جيد جداً، جاهز للفحص';
+  else if (pct >= 60) msg = '👍 جيد، راجع النقاط الضعيفة';
+  else msg = '💪 تحتاج لمزيد من المراجعة';
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('scoreDisplay').classList.add('show');
+  document.getElementById('scoreDisplay').scrollIntoView({ behavior: 'smooth' });
+}
+
+function showAllAnswers() {
+  questions.forEach((q, idx) => {
+    if (answered[idx] !== undefined) return;
+    const card = document.getElementById('q-' + idx);
+    if (!card) return;
+    card.querySelectorAll('.option, .tf-option').forEach(opt => {
+      const i = parseInt(opt.dataset.i);
+      if (i === q.correct) opt.classList.add('correct');
+      opt.style.pointerEvents = 'none';
+    });
+    document.getElementById('exp-' + idx).classList.add('show');
+    answered[idx] = -1;
+  });
+  document.getElementById('currentQ').textContent = questions.length;
+}
+
+function resetQuiz() {
+  answered = {};
+  correctCount = 0;
+  document.getElementById('correctQ').textContent = '0';
+  document.getElementById('currentQ').textContent = '0';
+  document.getElementById('scoreDisplay').classList.remove('show');
+  renderQuestions();
+}
+
+function initQuizIfNeeded() {
+  if (!quizInitialized && questions.length > 0) {
+    renderQuestions();
+    quizInitialized = true;
+  }
+}
+
+/* ============================================================
+   TAB SWITCHING
+   ============================================================ */
+function setupTabs() {
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      const sectionId = tab.dataset.section;
+      const sec = document.getElementById(sectionId);
+      if (sec) sec.classList.add('active');
+      if (sectionId === 'quiz') initQuizIfNeeded();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // مراقبة سحب التابات لإخفاء/إظهار التلميحات
+  const tabsInner = document.getElementById('navTabs');
+  const tabsWrap = document.getElementById('navTabsWrap');
+  const hint = document.getElementById('navScrollHint');
+
+  if (tabsInner && tabsWrap) {
+    function updateScrollState() {
+      const scrollLeft = Math.abs(tabsInner.scrollLeft); // RTL ممكن يكون قيمة سالبة
+      const maxScroll = tabsInner.scrollWidth - tabsInner.clientWidth;
+      const isScrollable = maxScroll > 5;
+
+      if (!isScrollable) {
+        tabsWrap.classList.add('scrolled-start', 'scrolled-end', 'scrolled');
+        if (hint) hint.style.display = 'none';
+        return;
+      }
+
+      // أخفي السهم بعد ما يبدأ المستخدم يسحب
+      if (scrollLeft > 10) {
+        tabsWrap.classList.add('scrolled');
+      }
+
+      // أخفي التدرج لما يوصل لطرف معيّن
+      if (scrollLeft < 5) {
+        tabsWrap.classList.add('scrolled-start');
+      } else {
+        tabsWrap.classList.remove('scrolled-start');
+      }
+
+      if (scrollLeft >= maxScroll - 5) {
+        tabsWrap.classList.add('scrolled-end');
+      } else {
+        tabsWrap.classList.remove('scrolled-end');
+      }
+    }
+
+    tabsInner.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', updateScrollState);
+    setTimeout(updateScrollState, 100);
+
+    // اخفي السهم تلقائياً بعد 5 ثواني حتى لو المستخدم ما سحب
+    setTimeout(() => {
+      tabsWrap.classList.add('scrolled');
+    }, 5000);
+  }
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+renderLibrary();
+applySavedDepth();
+</script>
+
+</body>
+</html>
